@@ -13,3 +13,6 @@ Run make verify. Browser rendering, decoding, audiovisual review, shared-channel
 timing, independent restore and deployment are separate checks. Runtime data,
 media and secrets stay outside Git. Public deployment requires its separate
 owner decision. Preserve original dates, source credit and replay labels.
+
+Keep the independence notice and the removal contact. Link to subcult.tv, never to
+Patreon or the support page: this site serves episodes other people own.

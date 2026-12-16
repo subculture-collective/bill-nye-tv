@@ -39,6 +39,9 @@ function ScienceTV() {
     {savedOnly ? <FavoriteShelf viewer={libraryViewer} personal={personal} layout={layout} /> : <Library viewer={libraryViewer} heading="The episode guide" mark="SCIENCE" yearFilter={false} metadataFilters layout={layout} renderActions={episode => <FavoriteAction episode={episode} personal={personal} />} />}
     <AccountPanel personal={personal} product="Bill Nye TV" />
     <ChatPanel chat={chat} personal={personal} viewer={{...viewer,paused:viewer.paused||!powered,tune:async()=>{setPowered(true);await viewer.tune();}}} />
+    <section className="site-notice" aria-labelledby="notice-title"><h2 id="notice-title">About this archive</h2>
+      <p>This is an independent archive. It isn’t made, sponsored or endorsed by Bill Nye, The Walt Disney Company, PBS or the show’s producers. The episodes, the title and the series logo belong to their owners, and this site grants no license to reuse them. There are no ads, and nothing here is for sale.</p>
+      <p>If you own rights in this material, or something is wrong, write to <a href="mailto:info@subcult.tv?subject=Bill%20Nye%20TV%20correction%20or%20removal">info@subcult.tv</a> with the episode and the details of your request.</p></section>
     <footer><strong>Bill Nye / Science TV</strong><span>Independent archive viewer · Preserved source MP4s<br />Original picture proportions and source metadata retained.</span><a href="https://archive.org/details/billnyethescienceguythecompleteseries-07-28-2021" target="_blank" rel="noreferrer">View the source ↗</a></footer>
   </main>;
 }

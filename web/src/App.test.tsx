@@ -19,6 +19,8 @@ describe('Bill Nye brand composition', () => {
     const html = renderToStaticMarkup(<App />);
     expect(html).toContain('Bill Nye the Science Guy');
     expect(html).toContain('The episode guide');
+    expect(html).toContain('mailto:info@subcult.tv');
+    expect(html).not.toContain('patreon');
     expect(html).toContain('100 EPISODES / ONE SCIENCE LAB');
     expect(html).toContain('billnyethescienceguythecompleteseries-07-28-2021');
     expect(html).toContain('Replay schedule');
