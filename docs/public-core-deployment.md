@@ -11,7 +11,7 @@ frontend package install, lockfile change or interface rebuild. Frontend compone
 updates remain a separate optional reviewed lane; the historical combined-engine
 pin is retained for the legacy/private deployment.
 
-Almaz's public runtime is owned by the separate
+The production server's public runtime is owned by the separate
 `arkhiv-platform-public-20261004` Compose project. Its public API uses a SELECT-only
 database role, public audience and this collection scope. The immutable frontend
 wrapper image is `sha256:910c849176edfd6b7c8de0440c9a78d11b7dd64ac139d00b60f3223491ecdee4`. The wrapper's complete static file manifest
@@ -25,7 +25,7 @@ previous image and fresh independent checkpoint, update only the API service,
 and check public catalog, playback, schedule and access boundaries through the
 unchanged frontend. A private historical engine is not automatically a safe
 public rollback. Operational ownership and live image receipts remain in
-Machinum and the deployment's private qualification directory.
+the private operations notes and the deployment's private qualification directory.
 
 Bill Nye serves the 100 previously approved local MP4 originals. The public
 rollout reused their verified copies without acquiring replacement media.
@@ -42,7 +42,7 @@ listings now take about 0.2 seconds through Cloudflare.
 The rollout took a fresh database checkpoint, ran migrations 0010–0022 as the
 operator, granted the SELECT-only public role read access to all tables (it has
 no default privileges, so the new tables needed this), and recreated only this
-API service. On Almaz the two video cores now read `VIDEO_CORE_IMAGE` from the
+API service. On the production server the two video cores now read `VIDEO_CORE_IMAGE` from the
 Compose `.env` instead of the shared `ARCHIVE_ENGINE_IMAGE`; the previous
 `compose.json`, `.env` and container state are kept with the checkpoint in the
 operator's private state directory. To roll back, set `VIDEO_CORE_IMAGE` to the
@@ -63,7 +63,7 @@ had logged a 404 in the browser console on every page.
 
 ## Automatic core deploys
 
-The Bill Nye API is the `bill-core` service in Almaz's shared
+The Bill Nye API is the `bill-core` service in the production server's shared
 `arkhiv-platform-public-20261004` Compose project, with its own `bill_nye`
 database. This repository owns its pin. The `core` job in
 `.github/workflows/deploy.yml` runs before the web job when the version in
@@ -84,7 +84,7 @@ until the repository variable `CORE_DEPLOY_ENABLED` is `true`. The job:
    Dockerfile with anything other than `ARG`, `FROM ${CORE_IMAGE}` and `LABEL`;
 3. sends the image through the `bill-nye-tv-core` receiver profile with its own
    key (`HOMELAB_CORE_DEPLOY_KEY` in the `production` environment), unless the
-   receiver already holds it, then runs `deploy REVISION`. On Almaz the receiver
+   receiver already holds it, then runs `deploy REVISION`. On the production server the receiver
    backs up `bill_nye`, runs `operator migrate` with the new image, swaps
    `bill-core`, runs the checks and restores the previous image if they fail;
 4. fails with an annotation when the receiver refuses or rolls back, and

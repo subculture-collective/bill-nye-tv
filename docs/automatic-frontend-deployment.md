@@ -6,8 +6,8 @@ and checks its nginx configuration. Those builds receive no registry or
 deployment credentials. Pushes and manual dispatches of main run the `Deploy`
 workflow: it joins the tailnet, builds the image, publishes it to GitHub
 Packages with the workflow token, then streams the same frontend image to the
-existing Almaz service. The Gitea `verify` workflow only repeats `make verify`
-on main after Kvant copies it there.
+existing production-server service. The Gitea `verify` workflow only repeats `make verify`
+on main after the development host copies it there.
 
 This app uses Compose service `bill-nye-reference`, container `arkhiv-platform-public-20261004-bill-nye-reference-1`, at
 https://bill-nye.subcult.tv/. Deployment uses this repository's dedicated `HOMELAB_DEPLOY_KEY` and
@@ -32,7 +32,7 @@ audiovisual review, independent restore and deployment remain separate evidence.
 
 The public image sets `CORE_UPSTREAM` to `bill-core:8080` at build time,
 using Docker DNS to reach the existing collection-specific API. The default
-`api:8080` remains suitable for the isolated local stack. On Almaz the receiver
+`api:8080` remains suitable for the isolated local stack. On the production server the receiver
 uses a locally reviewed frontend-only Compose baseline and its registered runtime
 guard, so it can deploy without reading sibling services’ private env files.
 
