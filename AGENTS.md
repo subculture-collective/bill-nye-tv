@@ -15,4 +15,5 @@ media and secrets stay outside Git. Public deployment requires its separate
 owner decision. Preserve original dates, source credit and replay labels.
 
 Keep the independence notice and the removal contact. Link to subcult.tv, never to
-Patreon or the support page: this site serves episodes other people own.
+Patreon or the support page: this site serves episodes other people own. The
+Internet Archive donation link is fine, because none of that money goes to SUBCULT.

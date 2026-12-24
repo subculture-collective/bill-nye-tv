@@ -123,3 +123,5 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .site-notice h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
 .site-notice p { margin: 0 0 .75rem; }
 .site-notice a { color: inherit; }
+.site-notice .donate-link { display: inline-block; border: 2px solid #080d24; border-radius: 2px; padding: .8rem 1rem; background: #ffe344; color: #13182b; box-shadow: 3px 3px 0 #080d24; font-weight: 700; text-decoration: none; }
+.site-notice .donate-link:hover { filter: brightness(1.1); }

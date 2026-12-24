@@ -21,6 +21,7 @@ describe('Bill Nye brand composition', () => {
     expect(html).toContain('The episode guide');
     expect(html).toContain('mailto:info@subcult.tv');
     expect(html).not.toContain('patreon');
+    expect(html).toContain('href="https://archive.org/donate/"');
     expect(html).toContain('100 EPISODES / ONE SCIENCE LAB');
     expect(html).toContain('billnyethescienceguythecompleteseries-07-28-2021');
     expect(html).toContain('Replay schedule');
